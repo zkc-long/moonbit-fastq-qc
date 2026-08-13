@@ -27,7 +27,7 @@ test "renders an ordered JSON report" {
   let report = sample_report("synthetic.fastq")
   inspect(
     to_json(report),
-    content="{\"schema_version\":1,\"input_name\":\"synthetic.fastq\",\"metrics\":{\"total_reads\":2,\"total_bases\":6,\"min_length\":2,\"max_length\":4,\"mean_length\":3,\"gc_bases\":2,\"n_bases\":2},\"duplication\":{\"total_reads\":2,\"duplicate_reads\":0},\"adapters\":[]}",
+    content="{\"schema_version\":1,\"input_name\":\"synthetic.fastq\",\"metrics\":{\"total_reads\":2,\"total_bases\":6,\"min_length\":2,\"max_length\":4,\"mean_length\":3,\"gc_bases\":2,\"n_bases\":2,\"mean_quality_by_position\":[20,20,40,40],\"length_histogram\":[[2,1],[4,1]]},\"duplication\":{\"total_reads\":2,\"duplicate_reads\":0},\"adapters\":[]}",
   )
 }
 
