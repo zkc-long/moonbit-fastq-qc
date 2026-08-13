@@ -1,0 +1,30 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "zkc-long/moonbit-fastq-qc/fastq"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn parse_records(String) -> Array[Record] raise ParseError
+
+// Errors
+pub(all) suberror ParseError {
+  InvalidHeader(record~ : Int, header~ : String)
+  InvalidSeparator(record~ : Int, separator~ : String)
+  LengthMismatch(record~ : Int, sequence_length~ : Int, quality_length~ : Int)
+  InvalidBase(record~ : Int, base~ : Char)
+  IncompleteRecord(record~ : Int)
+} derive(Eq, @debug.Debug)
+
+// Types and methods
+pub struct Record {
+  name : String
+  sequence : String
+  quality : String
+} derive(Eq, @debug.Debug)
+
+// Type aliases
+
+// Traits
+
