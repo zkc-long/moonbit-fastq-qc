@@ -1,0 +1,38 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "zkc-long/moonbit-fastq-qc/cmd/fastq_qc"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn parse_options(Array[String]) -> Options raise CliError
+
+pub fn read_text(String) -> String raise CliError
+
+pub fn run(Array[String]) -> String raise CliError
+
+pub fn write_text(String, String) -> Unit raise CliError
+
+// Errors
+pub(all) suberror CliError {
+  MissingInput
+  InvalidOption(String)
+  MissingValue(String)
+  InvalidPhredOffset(String)
+} derive(Eq, @debug.Debug)
+
+// Types and methods
+pub(all) struct Options {
+  input : String
+  json_path : String?
+  html_path : String?
+  phred_offset : Int?
+  adapter_file : String?
+  adapters : Array[String]
+} derive(Eq, @debug.Debug)
+
+// Type aliases
+
+// Traits
+

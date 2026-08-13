@@ -1,0 +1,18 @@
+import {
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/env",
+  "moonbitlang/core/string",
+  "zkc-long/moonbit-fastq-qc/contamination",
+  "zkc-long/moonbit-fastq-qc/fastq",
+  "zkc-long/moonbit-fastq-qc/metrics",
+  "zkc-long/moonbit-fastq-qc/native/gzip",
+  "zkc-long/moonbit-fastq-qc/report",
+}
+
+pkgtype(kind: "executable")
+
+options(
+  "native-stub": [ "io.c" ],
+  targets: { "io.mbt": [ "native" ], "main.mbt": [ "native" ] },
+)

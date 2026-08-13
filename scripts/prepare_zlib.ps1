@@ -11,6 +11,7 @@ $destination = Join-Path $PSScriptRoot "..\native\gzip"
 $url = "https://github.com/madler/zlib/archive/refs/tags/v$Version.tar.gz"
 
 New-Item -ItemType Directory -Force -Path $CacheDirectory | Out-Null
+New-Item -ItemType Directory -Force -Path $destination | Out-Null
 if (!(Test-Path -LiteralPath $archive)) {
   Invoke-WebRequest -Uri $url -OutFile $archive
 }

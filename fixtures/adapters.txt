@@ -1,0 +1,2 @@
+# Adapter definitions use NAME=SEQUENCE. Blank lines and CRLF are accepted.
+illumina=AGATCGGAAGAGC

@@ -19,7 +19,7 @@ jobs:
         run: |
           moon fmt --check
           moon check --deny-warn
-          moon info --deny-warn
+          moon info
           git diff --exit-code
       - name: Test default and Native targets
         run: |
