@@ -1,0 +1,14 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "zkc-long/moonbit-fastq-qc"
+
+// Values
+pub fn schema_version() -> Int
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
+

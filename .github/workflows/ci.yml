@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install zlib
+        run: sudo apt-get update && sudo apt-get install --yes zlib1g-dev
+      - name: Install MoonBit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Format and interfaces
+        run: |
+          moon fmt --check
+          moon check --deny-warn
+          moon info --deny-warn
+          git diff --exit-code
+      - name: Test default and Native targets
+        run: |
+          moon test --deny-warn
+          moon test --target native --deny-warn

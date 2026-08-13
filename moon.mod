@@ -1,0 +1,9 @@
+name = "zkc-long/moonbit-fastq-qc"
+version = "0.1.0"
+repository = "https://github.com/zkc-long/moonbit-fastq-qc"
+license = "Apache-2.0"
+description = "Streaming FASTQ quality control for MoonBit Native"
+readme = "README.md"
+keywords = ["moonbit", "fastq", "bioinformatics", "quality-control"]
+preferred_target = "native"
+supported_targets = ["native"]
