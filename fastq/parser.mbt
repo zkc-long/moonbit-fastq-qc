@@ -1,7 +1,10 @@
 ///|
 /// Parses newline-delimited FASTQ text into validated records.
 pub fn parse_records(input : String) -> Array[Record] raise ParseError {
-  let lines = input.split("\n").map(fn(line) { line.to_owned() }).collect()
+  let lines = input
+    .split("\n")
+    .map(fn(line) { line.to_owned().replace_all(old="\r", new="") })
+    .collect()
   let usable_count = if lines.length() > 0 && lines[lines.length() - 1] == "" {
     lines.length() - 1
   } else {

@@ -4,9 +4,26 @@
 #include <moonbit.h>
 #include "zlib.h"
 
+static char *fastq_qc_copy_path(moonbit_bytes_t path) {
+  int32_t length = Moonbit_array_length(path);
+  char *copy = (char *)libc_malloc((size_t)length + 1);
+  if (copy == NULL) {
+    return NULL;
+  }
+  memcpy(copy, path, (size_t)length);
+  copy[length] = '\0';
+  return copy;
+}
+
 MOONBIT_FFI_EXPORT
 moonbit_bytes_t fastq_qc_gzip_read(moonbit_bytes_t path, int32_t *status) {
-  gzFile file = gzopen((const char *)path, "rb");
+  char *path_copy = fastq_qc_copy_path(path);
+  if (path_copy == NULL) {
+    *status = -6;
+    return moonbit_make_bytes(0, 0);
+  }
+  gzFile file = gzopen(path_copy, "rb");
+  libc_free(path_copy);
   if (file == NULL) {
     *status = -1;
     return moonbit_make_bytes(0, 0);

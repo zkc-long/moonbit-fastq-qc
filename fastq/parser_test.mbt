@@ -9,6 +9,13 @@ test "parses two valid FASTQ records" {
 }
 
 ///|
+test "accepts Windows CRLF input" {
+  let records = parse_records("@read-1\r\nACGT\r\n+\r\nIIII\r\n")
+  inspect(records.length(), content="1")
+  inspect(records[0].sequence, content="ACGT")
+}
+
+///|
 test "rejects a header without at sign" {
   try parse_records("read-1\nAC\n+\nII\n") catch {
     ParseError::InvalidHeader(record~, ..) => inspect(record, content="1")
