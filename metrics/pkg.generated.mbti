@@ -11,6 +11,8 @@ pub fn analyze(Array[@fastq.Record], phred_offset~ : Int) -> Summary
 
 pub fn detect_phred_offset(String) -> Int?
 
+pub fn make_summary(total_reads~ : Int, total_bases~ : Int, min_length~ : Int, max_length~ : Int, mean_length~ : Int, gc_bases~ : Int, n_bases~ : Int, mean_quality_by_position~ : Array[Int], length_histogram~ : Array[(Int, Int)]) -> Summary
+
 // Errors
 
 // Types and methods

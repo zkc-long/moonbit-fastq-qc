@@ -1,0 +1,20 @@
+///|
+fn json_escape(value : String) -> String {
+  value
+  .replace_all(old="\\", new="\\\\")
+  .replace_all(old="\"", new="\\\"")
+  .replace_all(old="\n", new="\\n")
+}
+
+///|
+/// Renders the canonical, ordered JSON representation.
+pub fn to_json(report : Report) -> String {
+  let metrics = report.metrics
+  let duplication = report.duplication
+  let adapter_entries = [
+    for adapter in report.adapters => {
+      "{\"name\":\"\{json_escape(adapter.name)}\",\"count\":\{adapter.count},\"first_position\":\{adapter.first_position}}"
+    }
+  ].join(",")
+  "{\"schema_version\":1,\"input_name\":\"\{json_escape(report.input_name)}\",\"metrics\":{\"total_reads\":\{metrics.total_reads},\"total_bases\":\{metrics.total_bases},\"min_length\":\{metrics.min_length},\"max_length\":\{metrics.max_length},\"mean_length\":\{metrics.mean_length},\"gc_bases\":\{metrics.gc_bases},\"n_bases\":\{metrics.n_bases}},\"duplication\":{\"total_reads\":\{duplication.total_reads},\"duplicate_reads\":\{duplication.duplicate_reads}},\"adapters\":[\{adapter_entries}]}"
+}

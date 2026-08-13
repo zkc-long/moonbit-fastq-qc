@@ -1,0 +1,30 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "zkc-long/moonbit-fastq-qc/report"
+
+import {
+  "moonbitlang/core/debug",
+  "zkc-long/moonbit-fastq-qc/contamination",
+  "zkc-long/moonbit-fastq-qc/metrics",
+}
+
+// Values
+pub fn make_report(input_name~ : String, metrics~ : @metrics.Summary, duplication~ : @contamination.DuplicationSummary, adapters~ : Array[@contamination.AdapterHit]) -> Report
+
+pub fn to_html(Report) -> String
+
+pub fn to_json(Report) -> String
+
+// Errors
+
+// Types and methods
+pub struct Report {
+  input_name : String
+  metrics : @metrics.Summary
+  duplication : @contamination.DuplicationSummary
+  adapters : Array[@contamination.AdapterHit]
+} derive(Eq, @debug.Debug)
+
+// Type aliases
+
+// Traits
+

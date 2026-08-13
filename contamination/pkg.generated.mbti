@@ -7,6 +7,8 @@ import {
 }
 
 // Values
+pub fn make_duplication_summary(total_reads~ : Int, duplicate_reads~ : Int, overrepresented~ : Array[(String, Int)]) -> DuplicationSummary
+
 pub fn scan_adapters(Array[@fastq.Record], Array[(String, String)]) -> Array[AdapterHit]
 
 pub fn summarize_duplicates(Array[@fastq.Record], threshold~ : Int) -> DuplicationSummary
