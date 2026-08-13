@@ -11,4 +11,3 @@ pub fn schema_version() -> Int
 // Type aliases
 
 // Traits
-
