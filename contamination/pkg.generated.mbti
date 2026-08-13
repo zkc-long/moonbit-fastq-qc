@@ -1,0 +1,32 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "zkc-long/moonbit-fastq-qc/contamination"
+
+import {
+  "moonbitlang/core/debug",
+  "zkc-long/moonbit-fastq-qc/fastq",
+}
+
+// Values
+pub fn scan_adapters(Array[@fastq.Record], Array[(String, String)]) -> Array[AdapterHit]
+
+pub fn summarize_duplicates(Array[@fastq.Record], threshold~ : Int) -> DuplicationSummary
+
+// Errors
+
+// Types and methods
+pub struct AdapterHit {
+  name : String
+  count : Int
+  first_position : Int
+} derive(Eq, @debug.Debug)
+
+pub struct DuplicationSummary {
+  total_reads : Int
+  duplicate_reads : Int
+  overrepresented : Array[(String, Int)]
+} derive(Eq, @debug.Debug)
+
+// Type aliases
+
+// Traits
+
