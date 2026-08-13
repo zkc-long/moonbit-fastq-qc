@@ -113,13 +113,13 @@ README.md LICENSE THIRD_PARTY_NOTICES.md
 
 - [ ] Add tests for option parsing, missing input, malformed input error, plain/gzip metric parity, and both output files.
 - [ ] Implement option validation, extension-based gzip reader selection, parser/analyzer assembly, and atomic output writing.
-- [ ] Run `moon run --target native cmd/fastq_qc -- fixtures/basic.fastq --json ... --html ...`, inspect output, then execute all tests; commit `feat(cli): add FASTQ QC command`.
+- [x] Run `moon run --target native cmd/fastq_qc -- fixtures/basic.fastq --json ... --html ...`, inspect output, then execute all tests; commit `feat(cli): add FASTQ QC command`.
 
 ### Task 8: Documentation, CI hardening, and release audit
 
 **Files:** Modify `README.md`, `THIRD_PARTY_NOTICES.md`, `.github/workflows/ci.yml`; create `docs/validation.md`, `docs/fixtures.md`.
 
 - [ ] Document quick start, report schema, thresholds, known limitations, fixture provenance, all validation commands, and the filter/trim extension boundary.
-- [ ] Add CI pinning/commentary for current MoonBit stable toolchain plus OS-specific zlib installation; use `moon fmt --check` and `moon info` for MoonBit 0.10.4 compatibility.
+- [x] Add CI pinning/commentary for current MoonBit stable toolchain plus OS-specific zlib installation; use `moon fmt --check` and `moon info` for MoonBit 0.10.4 compatibility.
 - [ ] Run the complete command matrix locally, count `.mbt` nonblank lines, review generated interfaces, and verify that all test output is clean.
 - [ ] Audit Git author identity, commit history, LICENSE, README, notices, default branch and remotes; commit `docs: complete usage and validation guide`.

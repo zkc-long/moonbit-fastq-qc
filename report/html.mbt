@@ -20,6 +20,12 @@ pub fn to_html(report : Report) -> String {
       "\{length}:\{count}"
     })
     .join(", ")
+  let duplicate_values = report.duplication.overrepresented
+    .map(fn(entry) {
+      let (sequence, count) = entry
+      "\{html_escape(sequence)}:\{count}"
+    })
+    .join(", ")
   let json = to_json(report).replace_all(old="<", new="\\u003c")
   let output =
     $|<!doctype html>
@@ -31,6 +37,7 @@ pub fn to_html(report : Report) -> String {
     $|<tr><td>GC bases</td><td>\{metrics.gc_bases}</td></tr><tr><td>N bases</td><td>\{metrics.n_bases}</td></tr>
     $|<tr><td>Mean quality by position</td><td>\{quality_values}</td></tr>
     $|<tr><td>Length histogram</td><td>\{length_values}</td></tr>
+    $|<tr><td>Overrepresented sequences</td><td>\{duplicate_values}</td></tr>
     $|</tbody></table><script type="application/json" id="fastq-qc-report">\{json}</script></body></html>
     $|
   output

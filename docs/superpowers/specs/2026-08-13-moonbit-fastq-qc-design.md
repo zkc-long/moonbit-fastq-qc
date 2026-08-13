@@ -66,9 +66,9 @@ fixtures           可公开、确定性生成的测试输入和预期值
 本地与 CI 均执行：
 
 ```text
-moon fmt --deny-warn
+moon fmt --check
 moon check --deny-warn
-moon info --deny-warn
+moon info
 moon test --deny-warn
 moon test --target native --deny-warn
 ```
