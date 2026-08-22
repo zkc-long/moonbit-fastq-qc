@@ -1,0 +1,32 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "zkc-long/moonbit-fastq-qc/paired"
+
+import {
+  "moonbitlang/core/debug",
+  "zkc-long/moonbit-fastq-qc/fastq",
+}
+
+// Values
+pub fn check_pairs(Array[@fastq.Record], Array[@fastq.Record]) -> PairSummary
+
+// Errors
+
+// Types and methods
+pub enum PairIssue {
+  MissingLeft(name~ : String)
+  MissingRight(name~ : String)
+  DuplicateLeft(name~ : String)
+  DuplicateRight(name~ : String)
+  LengthMismatch(name~ : String, left~ : Int, right~ : Int)
+} derive(Eq, @debug.Debug)
+
+pub struct PairSummary {
+  paired_reads : Int
+  issues : Array[PairIssue]
+} derive(Eq, @debug.Debug)
+pub fn PairSummary::issue_count(Self) -> Int
+pub fn PairSummary::paired_reads(Self) -> Int
+
+// Type aliases
+
+// Traits

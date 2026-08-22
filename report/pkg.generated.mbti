@@ -5,10 +5,17 @@ import {
   "moonbitlang/core/debug",
   "zkc-long/moonbit-fastq-qc/contamination",
   "zkc-long/moonbit-fastq-qc/metrics",
+  "zkc-long/moonbit-fastq-qc/pipeline",
 }
 
 // Values
+pub fn health_status(total_reads~ : Int, n_percent~ : Int, mean_quality~ : Int) -> String
+
 pub fn make_report(input_name~ : String, metrics~ : @metrics.Summary, duplication~ : @contamination.DuplicationSummary, adapters~ : Array[@contamination.AdapterHit]) -> Report
+
+pub fn make_report_with_pipeline(Report, pipeline~ : @pipeline.TransformStats) -> Report
+
+pub fn make_report_with_quality(Report, quality~ : @metrics.QualityProfile) -> Report
 
 pub fn to_html(Report) -> String
 
@@ -22,6 +29,8 @@ pub struct Report {
   metrics : @metrics.Summary
   duplication : @contamination.DuplicationSummary
   adapters : Array[@contamination.AdapterHit]
+  pipeline : @pipeline.TransformStats?
+  quality_profile : @metrics.QualityProfile?
 } derive(Eq, @debug.Debug)
 
 // Type aliases

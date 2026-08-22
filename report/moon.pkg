@@ -1,4 +1,5 @@
 import {
   "zkc-long/moonbit-fastq-qc/contamination",
   "zkc-long/moonbit-fastq-qc/metrics",
+  "zkc-long/moonbit-fastq-qc/pipeline",
 }

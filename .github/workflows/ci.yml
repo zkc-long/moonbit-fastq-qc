@@ -6,16 +6,28 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-      - name: Install zlib
-        run: sudo apt-get update && sudo apt-get install --yes zlib1g-dev
-      - name: Install MoonBit
+        with:
+          persist-credentials: false
+      - name: Install MoonBit on Unix
+        if: runner.os != 'Windows'
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
           export PATH="$HOME/.moon/bin:$PATH"
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+          moon version --all
+      - name: Install MoonBit on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
+          irm https://cli.moonbitlang.com/install/powershell.ps1 | iex
+          "C:\Users\runneradmin\.moon\bin" | Out-File -FilePath $env:GITHUB_PATH -Append
           moon version --all
       - name: Format and interfaces
         run: |
@@ -27,3 +39,20 @@ jobs:
         run: |
           moon test --deny-warn
           moon test --target native --deny-warn
+      - name: Native CLI smoke test on Linux
+        if: runner.os == 'Linux'
+        run: |
+          mkdir -p _build/ci
+          moon run --target native cmd/fastq_qc -- fixtures/basic.fastq \
+            --phred-offset 33 \
+            --adapter-file fixtures/adapters.txt \
+            --json _build/ci/report.json \
+            --html _build/ci/report.html
+          test -s _build/ci/report.json
+          test -s _build/ci/report.html
+      - name: Upload CLI reports
+        if: runner.os == 'Linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: fastq-qc-cli-reports
+          path: _build/ci

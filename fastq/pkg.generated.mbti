@@ -6,7 +6,17 @@ import {
 }
 
 // Values
+pub fn base_counts(String) -> BaseCounts
+
+pub fn classify_quality_encoding(Array[String], allowed_offsets~ : Array[Int]) -> QualityEncoding
+
+pub fn normalize_name(String) -> String
+
+pub fn pair_side(String) -> Int?
+
 pub fn parse_records(String) -> Array[Record] raise ParseError
+
+pub fn quality_bounds(Array[Record], phred_offset~ : Int) -> QualityBounds
 
 // Errors
 pub(all) suberror ParseError {
@@ -18,11 +28,44 @@ pub(all) suberror ParseError {
 } derive(Eq, @debug.Debug)
 
 // Types and methods
+pub struct BaseCounts {
+  a : Int
+  c : Int
+  g : Int
+  t : Int
+  n : Int
+  other : Int
+} derive(Eq, @debug.Debug)
+
+pub struct QualityBounds {
+  minimum : Int
+  maximum : Int
+  total : Int
+} derive(Eq, @debug.Debug)
+
+pub enum QualityEncoding {
+  Empty
+  Phred33
+  Phred64
+  Ambiguous
+  Conflicting
+} derive(Eq, @debug.Debug)
+pub fn QualityEncoding::label(Self) -> String
+
 pub struct Record {
   name : String
   sequence : String
   quality : String
 } derive(Eq, @debug.Debug)
+pub fn Record::base_count(Self) -> Int
+pub fn Record::gc_percent(Self) -> Int
+pub fn Record::is_empty(Self) -> Bool
+pub fn Record::n_percent(Self) -> Int
+pub fn Record::name(Self) -> String
+pub fn Record::new(name~ : String, sequence~ : String, quality~ : String) -> Self
+pub fn Record::quality(Self) -> String
+pub fn Record::sequence(Self) -> String
+pub fn Record::with_sequence(Self, sequence~ : String, quality~ : String) -> Self
 
 // Type aliases
 

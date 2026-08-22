@@ -9,13 +9,115 @@ import {
 // Values
 pub fn analyze(Array[@fastq.Record], phred_offset~ : Int) -> Summary
 
+pub fn base_profile(Array[@fastq.Record]) -> BaseProfile
+
 pub fn detect_phred_offset(String) -> Int?
 
+pub fn length_profile(Array[@fastq.Record]) -> LengthProfile
+
+pub fn low_quality_windows(Array[@fastq.Record], window~ : Int, minimum_mean~ : Int, phred_offset~ : Int) -> Array[(Int, Int)]
+
 pub fn make_summary(total_reads~ : Int, total_bases~ : Int, min_length~ : Int, max_length~ : Int, mean_length~ : Int, gc_bases~ : Int, n_bases~ : Int, mean_quality_by_position~ : Array[Int], length_histogram~ : Array[(Int, Int)]) -> Summary
+
+pub fn quality_bins(String, phred_offset~ : Int) -> QualityBins
+
+pub fn quality_profile(Array[@fastq.Record], phred_offset~ : Int) -> QualityProfile
+
+pub fn read_quality_summary(Array[@fastq.Record], phred_offset~ : Int) -> Array[ReadQuality]
 
 // Errors
 
 // Types and methods
+pub struct BaseProfile {
+  total_bases : Int
+  a : Int
+  c : Int
+  g : Int
+  t : Int
+  n : Int
+  other : Int
+} derive(Eq, @debug.Debug)
+pub fn BaseProfile::a(Self) -> Int
+pub fn BaseProfile::c(Self) -> Int
+pub fn BaseProfile::g(Self) -> Int
+pub fn BaseProfile::gc_percent(Self) -> Int
+pub fn BaseProfile::n(Self) -> Int
+pub fn BaseProfile::n_percent(Self) -> Int
+pub fn BaseProfile::other(Self) -> Int
+pub fn BaseProfile::t(Self) -> Int
+pub fn BaseProfile::total_bases(Self) -> Int
+
+pub struct LengthProfile {
+  reads : Int
+  minimum : Int
+  maximum : Int
+  mean : Int
+  sorted_lengths : Array[Int]
+} derive(Eq, @debug.Debug)
+pub fn LengthProfile::count_at(Self, Int) -> Int
+pub fn LengthProfile::maximum(Self) -> Int
+pub fn LengthProfile::mean(Self) -> Int
+pub fn LengthProfile::median(Self) -> Int
+pub fn LengthProfile::minimum(Self) -> Int
+pub fn LengthProfile::percentile(Self, Int) -> Int
+pub fn LengthProfile::reads(Self) -> Int
+
+pub struct QualityBins {
+  total : Int
+  zero : Int
+  low : Int
+  q20 : Int
+  q30 : Int
+  q40 : Int
+} derive(Eq, @debug.Debug)
+pub fn QualityBins::low(Self) -> Int
+pub fn QualityBins::q20(Self) -> Int
+pub fn QualityBins::q30(Self) -> Int
+pub fn QualityBins::q40(Self) -> Int
+pub fn QualityBins::total(Self) -> Int
+pub fn QualityBins::zero(Self) -> Int
+
+pub struct QualityProfile {
+  total_bases : Int
+  q20_bases : Int
+  q30_bases : Int
+  q40_bases : Int
+  zero_quality_bases : Int
+  minimum : Int
+  maximum : Int
+  sum : Int
+  histogram : Array[Int]
+} derive(Eq, @debug.Debug)
+pub fn QualityProfile::histogram_at(Self, Int) -> Int
+pub fn QualityProfile::maximum(Self) -> Int
+pub fn QualityProfile::mean(Self) -> Int
+pub fn QualityProfile::minimum(Self) -> Int
+pub fn QualityProfile::new(total_bases~ : Int, q20_bases~ : Int, q30_bases~ : Int, q40_bases~ : Int, zero_quality_bases~ : Int, minimum~ : Int, maximum~ : Int, mean~ : Int) -> Self
+pub fn QualityProfile::q20_bases(Self) -> Int
+pub fn QualityProfile::q20_percent(Self) -> Int
+pub fn QualityProfile::q30_bases(Self) -> Int
+pub fn QualityProfile::q30_percent(Self) -> Int
+pub fn QualityProfile::q40_bases(Self) -> Int
+pub fn QualityProfile::q40_percent(Self) -> Int
+pub fn QualityProfile::total_bases(Self) -> Int
+pub fn QualityProfile::zero_percent(Self) -> Int
+pub fn QualityProfile::zero_quality_bases(Self) -> Int
+
+pub struct ReadQuality {
+  length : Int
+  minimum : Int
+  maximum : Int
+  mean : Int
+  q20 : Int
+  q30 : Int
+} derive(Eq, @debug.Debug)
+pub fn ReadQuality::length(Self) -> Int
+pub fn ReadQuality::maximum(Self) -> Int
+pub fn ReadQuality::mean(Self) -> Int
+pub fn ReadQuality::minimum(Self) -> Int
+pub fn ReadQuality::q20(Self) -> Int
+pub fn ReadQuality::q30(Self) -> Int
+
 pub struct Summary {
   total_reads : Int
   total_bases : Int

@@ -48,3 +48,36 @@ test "runs the synthetic fixture and emits deterministic json" {
   assert_true(json.contains("\"total_reads\":4"))
   assert_true(json.contains("\"duplicate_reads\":1"))
 }
+
+///|
+test "parses preprocessing thresholds and trim options" {
+  let options = parse_options([
+    "input.fastq", "--min-length", "5", "--max-n-count", "2", "--min-mean-quality",
+    "20", "--left-adapter", "ADAPTER", "--trim-left", "1", "--low-quality-tail",
+    "10",
+  ]) catch {
+    _ => panic()
+  }
+  @debug.debug_inspect(options.min_length, content="Some(5)")
+  @debug.debug_inspect(options.max_n_count, content="Some(2)")
+  @debug.debug_inspect(options.left_adapter, content="Some(\"ADAPTER\")")
+  @debug.debug_inspect(options.trim_left, content="1")
+}
+
+///|
+test "rejects an impossible N ratio" {
+  try parse_options(["input.fastq", "--max-n-ratio-percent", "101"]) catch {
+    error => @debug.debug_inspect(error, content="InvalidOption(\"101\")")
+  } noraise {
+    _ => panic()
+  }
+}
+
+///|
+test "rejects negative trim length" {
+  try parse_options(["input.fastq", "--trim-left", "-1"]) catch {
+    error => @debug.debug_inspect(error, content="InvalidOption(\"-1\")")
+  } noraise {
+    _ => panic()
+  }
+}

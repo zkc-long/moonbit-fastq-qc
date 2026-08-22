@@ -79,7 +79,45 @@ pub fn run(args : Array[String]) -> String raise CliError {
       }
     }
   }
+  let filter_config = @pipeline.FilterConfig::new(
+    min_length=options.min_length,
+    max_length=options.max_length,
+    min_mean_quality=options.min_mean_quality,
+    max_n_count=options.max_n_count,
+    max_n_ratio_percent=options.max_n_ratio_percent,
+  )
+  let trim_config = if options.left_adapter is Some(_) ||
+    options.right_adapter is Some(_) ||
+    options.trim_left > 0 ||
+    options.trim_right > 0 ||
+    options.low_quality_tail is Some(_) {
+    Some(
+      @pipeline.TrimConfig::new(
+        left_adapter=options.left_adapter,
+        right_adapter=options.right_adapter,
+        fixed_left=options.trim_left,
+        fixed_right=options.trim_right,
+        low_quality_tail=options.low_quality_tail,
+      ),
+    )
+  } else {
+    None
+  }
+  let pipeline_config = @pipeline.PipelineConfig::new(
+    filters=filter_config,
+    trim=trim_config,
+  )
+  match @pipeline.validate_config(pipeline_config) {
+    @pipeline.Valid => ()
+    @pipeline.Invalid(error) =>
+      raise CliError::InvalidOption(
+        "invalid preprocessing configuration: " + @debug.to_string(error),
+      )
+  }
+  let transformed = @pipeline.process_records(records, pipeline_config)
+  let records = transformed.kept_records()
   let metrics = @metrics.analyze(records, phred_offset~)
+  let quality_profile = @metrics.quality_profile(records, phred_offset~)
   let adapters = options.adapters.map(parse_adapter)
   let adapters = match options.adapter_file {
     Some(path) => {
@@ -98,6 +136,11 @@ pub fn run(args : Array[String]) -> String raise CliError {
     metrics~,
     duplication~,
     adapters=adapter_hits,
+  )
+  let report = @report.make_report_with_quality(report, quality=quality_profile)
+  let report = @report.make_report_with_pipeline(
+    report,
+    pipeline=transformed.stats(),
   )
   let json = @report.to_json(report)
   let html = @report.to_html(report)

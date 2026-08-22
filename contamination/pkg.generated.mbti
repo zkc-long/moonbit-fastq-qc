@@ -7,13 +7,25 @@ import {
 }
 
 // Values
+pub fn best_adapter_match(String, Array[(String, String)]) -> (String, Int, Int)?
+
+pub fn kmer_profile(Array[@fastq.Record], k~ : Int, limit~ : Int) -> KmerProfile
+
 pub fn make_duplication_summary(total_reads~ : Int, duplicate_reads~ : Int, overrepresented~ : Array[(String, Int)]) -> DuplicationSummary
 
+pub fn parse_adapter_catalog(String) -> Array[(String, String)] raise CatalogError
+
 pub fn scan_adapters(Array[@fastq.Record], Array[(String, String)]) -> Array[AdapterHit]
+
+pub fn sequence_complexity(String) -> Complexity
 
 pub fn summarize_duplicates(Array[@fastq.Record], threshold~ : Int) -> DuplicationSummary
 
 // Errors
+pub(all) suberror CatalogError {
+  MalformedAdapter(line~ : String)
+  DuplicateAdapter(name~ : String)
+} derive(Eq, @debug.Debug)
 
 // Types and methods
 pub struct AdapterHit {
@@ -22,11 +34,33 @@ pub struct AdapterHit {
   first_position : Int
 } derive(Eq, @debug.Debug)
 
+pub struct Complexity {
+  distinct_bases : Int
+  transitions : Int
+  length : Int
+} derive(Eq, @debug.Debug)
+pub fn Complexity::distinct_bases(Self) -> Int
+pub fn Complexity::length(Self) -> Int
+pub fn Complexity::transitions(Self) -> Int
+
 pub struct DuplicationSummary {
   total_reads : Int
   duplicate_reads : Int
   overrepresented : Array[(String, Int)]
 } derive(Eq, @debug.Debug)
+
+pub struct KmerProfile {
+  k : Int
+  total_kmers : Int
+  counts : Array[(String, Int)]
+  top : Array[(String, Int)]
+} derive(Eq, @debug.Debug)
+pub fn KmerProfile::count(Self, String) -> Int
+pub fn KmerProfile::k(Self) -> Int
+pub fn KmerProfile::percent(Self, String) -> Int
+pub fn KmerProfile::top(Self) -> Array[(String, Int)]
+pub fn KmerProfile::total_kmers(Self) -> Int
+pub fn KmerProfile::unique_kmers(Self) -> Int
 
 // Type aliases
 

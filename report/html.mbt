@@ -26,6 +26,16 @@ pub fn to_html(report : Report) -> String {
       "\{html_escape(sequence)}:\{count}"
     })
     .join(", ")
+  let pipeline_rows = match report.pipeline {
+    None => ""
+    Some(stats) =>
+      "<tr><td>Input reads</td><td>\{stats.input_reads()}</td></tr><tr><td>Kept reads</td><td>\{stats.kept_reads()}</td></tr><tr><td>Trimmed reads</td><td>\{stats.trimmed_reads()}</td></tr><tr><td>Dropped low quality</td><td>\{stats.dropped_low_quality()}</td></tr><tr><td>Dropped length</td><td>\{stats.dropped_length()}</td></tr><tr><td>Dropped N count</td><td>\{stats.dropped_n_count()}</td></tr><tr><td>Dropped N ratio</td><td>\{stats.dropped_n_ratio()}</td></tr>"
+  }
+  let quality_rows = match report.quality_profile {
+    None => ""
+    Some(profile) =>
+      "<tr><td>Total quality bases</td><td>\{profile.total_bases()}</td></tr><tr><td>Q20 bases</td><td>\{profile.q20_bases()}</td></tr><tr><td>Q30 bases</td><td>\{profile.q30_bases()}</td></tr><tr><td>Q40 bases</td><td>\{profile.q40_bases()}</td></tr><tr><td>Zero quality bases</td><td>\{profile.zero_quality_bases()}</td></tr><tr><td>Quality range</td><td>\{profile.minimum()}..\{profile.maximum()}</td></tr><tr><td>Mean quality</td><td>\{profile.mean()}</td></tr>"
+  }
   let json = to_json(report).replace_all(old="<", new="\\u003c")
   let output =
     $|<!doctype html>
@@ -38,6 +48,8 @@ pub fn to_html(report : Report) -> String {
     $|<tr><td>Mean quality by position</td><td>\{quality_values}</td></tr>
     $|<tr><td>Length histogram</td><td>\{length_values}</td></tr>
     $|<tr><td>Overrepresented sequences</td><td>\{duplicate_values}</td></tr>
+    $|\{quality_rows}
+    $|\{pipeline_rows}
     $|</tbody></table><script type="application/json" id="fastq-qc-report">\{json}</script></body></html>
     $|
   output

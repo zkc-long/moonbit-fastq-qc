@@ -6,6 +6,7 @@ import {
   "zkc-long/moonbit-fastq-qc/contamination",
   "zkc-long/moonbit-fastq-qc/fastq",
   "zkc-long/moonbit-fastq-qc/metrics",
+  "zkc-long/moonbit-fastq-qc/pipeline",
   "zkc-long/moonbit-fastq-qc/native/gzip",
   "zkc-long/moonbit-fastq-qc/report",
 }
