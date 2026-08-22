@@ -14,8 +14,8 @@ tests on both default and Native targets. The first pushed commit exposed a
 macOS portability issue in bundled zlib; that issue was fixed in the follow-up
 0.1.1 release.
 
-The final follow-up commit and online CI result must still be checked after the
-macOS fix is pushed.
+The macOS fix is committed in `ae75e49`, the Windows CI fix is committed in
+`5bce23f`, and the final three-platform CI run is successful.
 
 ## Review matrix
 
@@ -100,8 +100,8 @@ successful online status until the changes are pushed to GitHub.
 ### Mooncakes status
 
 The module package `zkc-long/moonbit-fastq-qc@0.1.0` was published with server
-status `200 OK`. The macOS fix increments the manifest to `0.1.1`; that version
-must be published after the follow-up commit is pushed.
+status `200 OK`. The corrected `0.1.1` package was then published with server
+status `200 OK` after the macOS portability fix.
 
 ### Hackathon originality risk
 
