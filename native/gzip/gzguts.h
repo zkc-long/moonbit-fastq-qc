@@ -30,6 +30,11 @@
 #endif
 #include <fcntl.h>
 
+/* macOS and other POSIX systems declare the descriptor APIs in unistd.h. */
+#if !defined(_WIN32) && !defined(__WATCOMC__)
+#  include <unistd.h>
+#endif
+
 #ifdef _WIN32
 #  include <stddef.h>
 #endif

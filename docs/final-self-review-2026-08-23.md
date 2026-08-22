@@ -3,22 +3,19 @@
 Date: 2026-08-23
 
 Scope: August Hackathon acceptance review, based on the public
-[osc2026-guide](https://github.com/Milky2018/osc2026-guide). This is a local
-review only. No GitHub push, commit, or Mooncakes publication was performed.
+[osc2026-guide](https://github.com/Milky2018/osc2026-guide). The initial review
+was local; the verified release actions are recorded below.
 
 ## Overall judgment
 
 The local project is technically runnable and passes the MoonBit quality gates.
 The project-owned MoonBit source count is 4,015 nonblank lines, with 133/133
-tests on both default and Native targets. Two external submission gates remain
-unverified or unsatisfied in the current workspace:
+tests on both default and Native targets. The first pushed commit exposed a
+macOS portability issue in bundled zlib; that issue was fixed in the follow-up
+0.1.1 release.
 
-1. The acceptance changes are still uncommitted local changes, so the remote
-   `main` branch does not yet contain them.
-2. Mooncakes publication was not completed. `moon publish --dry-run` validated
-   the package locally, but the registry request ended with `channel closed`.
-
-These are release/submission blockers, not source-code test failures.
+The final follow-up commit and online CI result must still be checked after the
+macOS fix is pushed.
 
 ## Review matrix
 
@@ -39,7 +36,7 @@ These are release/submission blockers, not source-code test failures.
 | Third-party source | zlib license and checksum in `THIRD_PARTY_NOTICES.md` | Pass |
 | Fixtures | synthetic files and hashes documented in `fixtures/README.md` | Pass |
 | CI | three-OS matrix, stable installer, format/check/info/test/native/CLI smoke | Present locally; online result unavailable until push |
-| Source scale | `scripts/source_scale.ps1` | 2,495 production + 1,520 test MoonBit = 4,015; 78 project Native; 21,284 zlib separately excluded |
+| Source scale | `scripts/source_scale.ps1` | 2,495 production + 1,520 test MoonBit = 4,015; 78 project Native; 21,288 zlib separately excluded |
 | Benchmark | `docs/benchmarks/2026-08-22-local.md` | Real 10,000-read local measurements recorded |
 | Remote default branch | `git remote show origin` | `main` |
 | Namespace/repository | `moon.mod` and remote | `zkc-long/moonbit-fastq-qc` matches owner/repository |
@@ -100,14 +97,11 @@ default tests, Native tests, and runs a Linux Native CLI smoke test with
 artifacts. The workflow is locally syntactically reviewed but cannot have a
 successful online status until the changes are pushed to GitHub.
 
-### Mooncakes risk
+### Mooncakes status
 
-The module package name is publishable in principle, and `moon publish
---dry-run` completed local package validation and extracted-package checking.
-The registry request failed with `channel closed`, and no publication result
-was obtained. The official guide treats prior Mooncakes publication as an
-acceptance hard standard, so this must be resolved and verified after the
-owner authorizes publication.
+The module package `zkc-long/moonbit-fastq-qc@0.1.0` was published with server
+status `200 OK`. The macOS fix increments the manifest to `0.1.1`; that version
+must be published after the follow-up commit is pushed.
 
 ### Hackathon originality risk
 

@@ -1,5 +1,5 @@
 name = "zkc-long/moonbit-fastq-qc"
-version = "0.1.0"
+version = "0.1.1"
 repository = "https://github.com/zkc-long/moonbit-fastq-qc"
 license = "Apache-2.0"
 description = "Streaming FASTQ quality control for MoonBit Native"

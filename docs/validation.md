@@ -55,7 +55,8 @@ must retain equal principal read and base counts.
 ## Integrity notes
 
 - The申报书 file is user-owned input and is not part of the implementation diff.
-- No GitHub push, Gitlink operation, or Mooncakes publish is part of local validation.
+- GitHub push and Mooncakes publication are release actions, not part of the
+  reproducible local validation commands below.
 - Benchmark results are machine-dependent measurements and must include command,
   input size, toolchain, target, elapsed time, and throughput before being cited.
 
