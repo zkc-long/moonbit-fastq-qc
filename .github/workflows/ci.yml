@@ -27,7 +27,9 @@ jobs:
         run: |
           Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
           irm https://cli.moonbitlang.com/install/powershell.ps1 | iex
-          "C:\Users\runneradmin\.moon\bin" | Out-File -FilePath $env:GITHUB_PATH -Append
+          $moonBin = Join-Path $HOME ".moon\bin"
+          $env:Path = "$moonBin;$env:Path"
+          $moonBin | Out-File -FilePath $env:GITHUB_PATH -Append
           moon version --all
       - name: Format and interfaces
         run: |
