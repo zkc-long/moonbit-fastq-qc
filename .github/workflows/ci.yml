@@ -39,6 +39,7 @@ jobs:
           git diff --exit-code
       - name: Test default and Native targets
         run: |
+          moon build --target native
           moon test --deny-warn
           moon test --target native --deny-warn
       - name: Native CLI smoke test on Linux
